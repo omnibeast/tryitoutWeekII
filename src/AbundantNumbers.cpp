@@ -17,8 +17,31 @@ string abundantNum(){
     int numSum = 0;
     string result;
     
-    //TODO: Create a loop that will execute the program until the user inputs -1
-        cout << "Enter a number (-1 to quit): ";
+	
+    //TODO: Create a loop that will execute the program until the user inputs           
+        while (numInput != -1) {
+            cout << "Enter a number (-1 to quit): ";
+			cin >> numInput;
+            if (numInput != 0) {
+                numSum = 0; // Reset numSum for each new input
+                for (int i = 1; i <= numInput / 2; ++i) {
+                    if (numInput % i == 0) {
+                        numSum += i;
+                    }
+                }
+                if (numSum < numInput) {
+                    result = "a deficient number";
+                }
+                else if (numSum == numInput) {
+                    result = "a perfect number";
+                }
+                else {
+                    result = "an abundant number";
+                }
+                cout << numInput << " is " << result << endl;
+            }
+
+        }
         //TODO: Prompt the user to input a number. Use the numInput variable.
 
         //TODO: Create the main logic that will calculate if a number is abundant
@@ -35,7 +58,7 @@ string abundantNum(){
         //      result = "an abundant number"
         //TODO: Finally, remember to set numSum back to 0
 
-        cout << numInput << " is " << result << endl; 
+        //cout << numInput << " is " << result << endl; 
         //For testing purposes. Please leave in the program
         ss_input << numInput;
         ss_result << result;
