@@ -22,6 +22,9 @@ string abundantNum(){
         while (numInput != -1) {
             cout << "Enter a number (-1 to quit): ";
 			cin >> numInput;
+            if (numInput == -1) {
+                break;
+			}
             if (numInput != 0) {
                 numSum = 0; // Reset numSum for each new input
                 for (int i = 1; i <= numInput / 2; ++i) {
@@ -29,6 +32,7 @@ string abundantNum(){
                         numSum += i;
                     }
                 }
+				//Compare numSum to numInput
                 if (numSum < numInput) {
                     result = "a deficient number";
                 }
